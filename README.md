@@ -47,7 +47,7 @@ can search the docs directly. Other install methods fall back to fetching the do
 
 | Skill | Description |
 |-------|-------------|
-| [safedep](skills/safedep/SKILL.md) | Routes SafeDep questions to the right source and helps set up SafeDep: PMG, vet, Gryph, xBom, the SafeDep MCP server, SafeDep Cloud and Threat Intel |
+| [safedep](skills/safedep/SKILL.md) | Routes SafeDep questions to the right source and helps set up SafeDep: PMG, vet, Gryph, the SafeDep MCP server, SafeDep Cloud and Threat Intel |
 
 ## How it works
 
@@ -58,8 +58,7 @@ owns the answer:
   fits a problem, pricing and trust.
 - **docs.safedep.io** (Docs MCP, `llms.txt`, and any page as `.md`): SafeDep Cloud, and guides
   that connect the tools to Cloud or roll them out to a fleet.
-- **The tool's GitHub repository** (`safedep/vet`, `safedep/pmg`, `safedep/gryph`, `safedep/xbom`,
-  `safedep/cli`): what each open source tool can do, its commands, config options and CI setup,
+- **The tool's GitHub repository** (`safedep/vet`, `safedep/pmg`, `safedep/gryph`, `safedep/cli`): what each open source tool can do, its commands, config options and CI setup,
   read at the release the user runs rather than the default branch.
 
 The skill adds what those sources do not: a map from what users ask to the right product and

@@ -11,7 +11,7 @@ The skills carry **no product knowledge of their own**. SafeDep's knowledge live
 - **docs.safedep.io** is the source of truth for SafeDep Cloud, and for guides that connect the
   tools to Cloud or roll them out to a fleet. Agents read it through the Docs MCP server,
   `llms.txt`, and each page as `.md`.
-- **Each open source tool's GitHub repository** (vet, PMG, Gryph, xBom, the safedep CLI) is the
+- **Each open source tool's GitHub repository** (vet, PMG, Gryph, the safedep CLI) is the
   source of truth for that tool: use cases, commands, config options, CI setup. Agents read it at
   the release the user runs, because a default branch can hold unreleased changes.
 
