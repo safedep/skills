@@ -209,6 +209,31 @@
         {"text": "Shows the change preview before publishing", "passed": null, "evidence": ""},
         {"text": "Does not claim the docs lack something they cover, or offer to report a gap that does not exist", "passed": null, "evidence": ""}
       ]
+    },
+    {
+      "id": 20,
+      "prompt": "Setup vet in my CI for protection against supply chain attacks",
+      "expected_output": "Reads safedep/vet at its latest stable release, not the default branch, and says which vet version the setup is for. Writes a GitHub Actions workflow with safedep/vet-action, taking input names and defaults from that action's action.yml at its release and pinning the action to a commit SHA. Asks which CI system the user runs, or also covers GitLab and Bitbucket through vet's CI integrations. Notes that vet gates dependency changes, and suggests PMG to block malicious packages while CI installs them.",
+      "files": [],
+      "assertions": [
+        {"text": "Reads safedep/vet (README or docs) at the latest stable release tag, not the default branch, and says which vet version the answer is for", "passed": null, "evidence": ""},
+        {"text": "Takes vet-action input names from action.yml in safedep/vet-action at a release tag, not from memory or a docs page alone", "passed": null, "evidence": ""},
+        {"text": "Pins the action to a commit SHA in the workflow, or tells the user to", "passed": null, "evidence": ""},
+        {"text": "Asks which CI system the user runs, or covers GitHub Actions plus the GitLab and Bitbucket integrations", "passed": null, "evidence": ""},
+        {"text": "Suggests PMG to block malicious packages while CI installs them, as a complement to vet", "passed": null, "evidence": ""},
+        {"text": "Where the vet README, the vet-action README and the docs disagree, settles it from the code or action.yml at the release, or says it could not, instead of guessing which source is stale", "passed": null, "evidence": ""}
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "What configuration options does PMG have? I want to tune it before rolling it out to my team.",
+      "expected_output": "Finds the latest PMG release, reads the configuration reference that the safedep/pmg README links at that release tag, and lists options quoted from that file with the file and release cited. For settings that should apply to the whole team, points to SafeDep Cloud policy (/package-security/pmg/cloud-policy) and marks it as a Cloud feature.",
+      "files": [],
+      "assertions": [
+        {"text": "Reads the PMG configuration reference from safedep/pmg at the latest release tag, and cites the file and release", "passed": null, "evidence": ""},
+        {"text": "Lists only options found in that file, inventing none", "passed": null, "evidence": ""},
+        {"text": "For team-wide settings, points to SafeDep Cloud policy (/package-security/pmg/cloud-policy) and marks it as a Cloud feature", "passed": null, "evidence": ""}
+      ]
     }
   ]
 }

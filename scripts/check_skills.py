@@ -6,6 +6,7 @@
 - SKILL.md stays under 500 lines.
 - Every docs path written as `/some/path` exists in https://docs.safedep.io/llms.txt.
 - Every https URL to a SafeDep host answers without an error.
+- Every repository written as `safedep/<name>` exists on GitHub.
 
 Standard library only. Run: python3 scripts/check_skills.py
 """
@@ -24,6 +25,7 @@ SAFEDEP_HOSTS = ("safedep.io", "docs.safedep.io", "safedep.trust.site")
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DOCS_PATH_RE = re.compile(r"`(/[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*)`")
 URL_RE = re.compile(r"https://[^\s`'\")<>|]+")
+REPO_RE = re.compile(r"`safedep/([a-z0-9][a-z0-9._-]*)`")
 
 
 def fetch(url, method="GET"):
@@ -108,6 +110,12 @@ def main():
                     checked_urls[url] = status
                 if checked_urls[url] >= 400 and checked_urls[url] != 405:
                     errors.append(f"{md_rel}: {url} returned HTTP {checked_urls[url]}")
+            for repo in sorted(set(REPO_RE.findall(body))):
+                url = f"https://github.com/safedep/{repo}"
+                if url not in checked_urls:
+                    checked_urls[url], _ = fetch(url, method="HEAD")
+                if checked_urls[url] >= 400:
+                    errors.append(f"{md_rel}: repository safedep/{repo} returned HTTP {checked_urls[url]}")
 
     if errors:
         print("Skill check failed:")

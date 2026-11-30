@@ -1,4 +1,7 @@
 [
+  {"query": "what config options does pmg support? i want to change how it handles packages it can't verify", "should_trigger": true},
+  {"query": "which inputs does the vet github action take, and can it fail the PR only on malicious packages?", "should_trigger": true},
+  {"query": "how do i write a gryph rule that stops claude code from reading .env files", "should_trigger": true},
   {"query": "i keep reading about people getting owned by typosquatted npm packages. is there a way to just block a malicious package from installing on my laptop before it runs any code?", "should_trigger": true},
   {"query": "how do i scan my repo for vulnerable and malicious dependencies before merging a PR? we're a python + node monorepo on github actions", "should_trigger": true},
   {"query": "we're a ~40 person eng org and i want to roll out SafeDep for everyone, plus see which developers have it installed. how do i deploy it for the team?", "should_trigger": true},

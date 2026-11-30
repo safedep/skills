@@ -56,9 +56,11 @@ owns the answer:
 
 - **safedep.io** (`https://safedep.io/llms.txt`): what SafeDep is, who it is for, which product
   fits a problem, pricing and trust.
-- **docs.safedep.io** (Docs MCP, `llms.txt`, and any page as `.md`): how to install, configure
-  and use each feature.
-- **The tool's GitHub repository**: debugging and edge cases the docs do not cover.
+- **docs.safedep.io** (Docs MCP, `llms.txt`, and any page as `.md`): SafeDep Cloud, and guides
+  that connect the tools to Cloud or roll them out to a fleet.
+- **The tool's GitHub repository** (`safedep/vet`, `safedep/pmg`, `safedep/gryph`, `safedep/xbom`,
+  `safedep/cli`): what each open source tool can do, its commands, config options and CI setup,
+  read at the release the user runs rather than the default branch.
 
 The skill adds what those sources do not: a map from what users ask to the right product and
 docs page, and rules for acting safely (the human signs in, approves spending and policy
@@ -67,7 +69,7 @@ changes, and OKs installs). See [the skill](skills/safedep/SKILL.md).
 ## Development
 
 - `python3 scripts/check_skills.py` checks spec limits and that every docs path and SafeDep URL
-  in a skill still resolves. CI runs it on every pull request and weekly, because the docs can
+  and GitHub repository in a skill still resolves. CI runs it on every pull request and weekly, because the docs can
   change without a commit here.
 - To try a local change in Claude Code, start a session with `claude --plugin-dir .` from the
   repository root.
