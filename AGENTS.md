@@ -4,13 +4,16 @@ This repository contains public Agent Skills that make AI agents fluent in SafeD
 
 ## Design principle
 
-The skills carry **no product knowledge of their own**. SafeDep's knowledge lives in two places:
+The skills carry **no product knowledge of their own**. SafeDep's knowledge lives in three places:
 
 - **safedep.io** is the source of truth for messaging: what SafeDep is, who it is for, which
   product fits which problem, pricing and trust. Agents read it through `https://safedep.io/llms.txt`.
-- **docs.safedep.io** is the source of truth for technical documentation: how to install,
-  configure and use each feature. Agents read it through the Docs MCP server, `llms.txt`, and
-  each page as `.md`.
+- **docs.safedep.io** is the source of truth for SafeDep Cloud, and for guides that connect the
+  tools to Cloud or roll them out to a fleet. Agents read it through the Docs MCP server,
+  `llms.txt`, and each page as `.md`.
+- **Each open source tool's GitHub repository** (vet, PMG, Gryph, the safedep CLI) is the
+  source of truth for that tool: use cases, commands, config options, CI setup. Agents read it at
+  the release the user runs, because a default branch can hold unreleased changes.
 
 A skill here is a thin "context plug": it sends the agent to the right source and makes it act
 safely. Do not copy site or doc content into a skill.
@@ -25,6 +28,9 @@ safely. Do not copy site or doc content into a skill.
   safedep.io, never from memory.
 - **Refer to docs pages by path** (for example `/package-security/pmg/quickstart`), in
   backticks, so `scripts/check_skills.py` can check them against the docs `llms.txt`.
+- **Refer to repositories as `safedep/<name>`**, in backticks, so the checker can confirm they
+  exist. Inside a repository, name only stable entry points (the README, `docs/`, `action.yml`):
+  other files move between releases.
 
 ## Repository structure
 
